@@ -28,7 +28,7 @@ export function simulateTyping(element, value) {
             });
 
             // Schedule the next character
-            setTimeout(() => typeCharacter(str, index + 1), 100);
+            setTimeout(() => typeCharacter(str, index + 1), 50);
         } else {
             // After typing is complete, dispatch blur and change events
             element.dispatchEvent(

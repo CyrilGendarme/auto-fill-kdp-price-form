@@ -50,7 +50,7 @@ function simulateTyping(element, value) {
             });
 
             // Schedule the next character
-            setTimeout(() => typeCharacter(str, index + 1), 100);
+            setTimeout(() => typeCharacter(str, index + 1), 5);
         } else {
             // After typing is complete, dispatch blur and change events
             element.dispatchEvent(
@@ -74,6 +74,7 @@ function simulateTyping(element, value) {
 // Function to update input values based on language slug
 function updateInputValues(prices, html_input_filed_pos) {
     const form = document.getElementById("data-pricing-print");
+    var cntPriceTyped = 0;
 
     if (form) {
         for (const [lang, price] of Object.entries(prices)) {
@@ -128,7 +129,11 @@ function updateInputValues(prices, html_input_filed_pos) {
                     element.value = "";
 
                     // Start typing the price string
-                    simulateTyping(element, price.toString());
+                    setTimeout(
+                        () => simulateTyping(element, price.toString()),
+                        60 * cntPriceTyped
+                    );
+                    cntPriceTyped++;
                 }
             });
         }

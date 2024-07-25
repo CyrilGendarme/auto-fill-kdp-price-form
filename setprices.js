@@ -5,7 +5,7 @@ import { simulateTyping } from "./common.js";
 // Function to update input values based on language slug
 function updateInputValues(prices, html_input_filed_pos, main_form_id) {
     const form = document.getElementById(main_form_id);
-
+    var cntPriceTyped = 0;
     let cnt = 0;
 
     if (form) {
@@ -54,7 +54,11 @@ function updateInputValues(prices, html_input_filed_pos, main_form_id) {
                     element.value = "";
 
                     // Start typing the price string
-                    simulateTyping(price.toString(), 0);
+                    setTimeout(
+                        () => simulateTyping(element, price.toString()),
+                        60 * cntPriceTyped
+                    );
+                    cntPriceTyped++;
                 }
 
                 cnt++;
