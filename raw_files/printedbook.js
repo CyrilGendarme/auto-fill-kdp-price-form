@@ -74,6 +74,7 @@ function simulateTyping(element, value) {
 // Function to update input values based on language slug
 function updateInputValues(prices, html_input_filed_pos) {
     const form = document.getElementById("data-pricing-print");
+    const validation_button = document.getElementById("save-and-publish-announce");
     var cntPriceTyped = 0;
 
     if (form) {
@@ -137,6 +138,10 @@ function updateInputValues(prices, html_input_filed_pos) {
                 }
             });
         }
+        setTimeout(
+            () => validation_button.click(),
+            60 * cntPriceTyped + 100
+        );
     } else {
         console.error('Form with ID "data-pricing-print" not found.');
     }
