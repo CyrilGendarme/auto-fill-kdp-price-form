@@ -15,6 +15,22 @@ const PRICES = {
     au: "22,64",
 };
 
+//// For printed books with nb of pages < 50
+// const PRICES = {
+//     us: "9,90",
+//     uk: "9,90",
+//     de: "9,25",
+//     fr: "9,38",
+//     es: "9,52",
+//     it: "9,52",
+//     nl: "9,08",
+//     pl: "38",
+//     se: "112,26",
+//     jp: "1809",
+//     ca: "14,90",
+//     au: "13,55",
+// };
+
 const HTML_INPUT_FILED_POS = 1;
 
 // Function to simulate typing characters with delays

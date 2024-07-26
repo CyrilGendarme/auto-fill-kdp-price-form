@@ -5,7 +5,9 @@ import { simulateTyping } from "./common.js";
 // Function to update input values based on language slug
 function updateInputValues(prices, html_input_filed_pos, main_form_id) {
     const form = document.getElementById(main_form_id);
-    const validation_button = document.getElementById("save-and-publish-announce");
+    const validation_button = document.getElementById(
+        "save-and-publish-announce"
+    );
     var cntPriceTyped = 0;
     let cnt = 0;
 
@@ -65,10 +67,7 @@ function updateInputValues(prices, html_input_filed_pos, main_form_id) {
                 cnt++;
             });
         }
-        setTimeout(
-            () => validation_button.click(),
-            60 * cntPriceTyped + 100
-        );
+        setTimeout(() => validation_button.click(), 60 * cntPriceTyped + 300);
     } else {
         console.error('Form with ID "' + main_form_id + '" not found.');
     }
