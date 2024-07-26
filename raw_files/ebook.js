@@ -73,7 +73,9 @@ function simulateTyping(element, value) {
 // Function to update input values based on language slug
 function updateInputValues(prices, html_input_filed_pos) {
     const form = document.getElementById("data-digital");
-    const validation_button = document.getElementById("save-and-publish-announce");
+    const validation_button = document.getElementById(
+        "save-and-publish-announce"
+    );
     var cntPriceTyped = 0;
 
     if (form) {
@@ -137,10 +139,7 @@ function updateInputValues(prices, html_input_filed_pos) {
                 }
             });
         }
-        setTimeout(
-            () => validation_button.click(),
-            60 * cntPriceTyped + 100
-        );
+        setTimeout(() => validation_button.click(), 60 * cntPriceTyped + 300);
     } else {
         console.error('Form with ID "data-digital" not found.');
     }
